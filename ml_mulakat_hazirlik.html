@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Mülakat Hazırlık — 230+ Soru · Parametreli Algoritmalar</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f8f8f7;
+  --surface: #ffffff;
+  --surface2: #f3f3f1;
+  --border: rgba(0,0,0,0.10);
+  --border-strong: rgba(0,0,0,0.18);
+  --text: #0b0b0b;
+  --text2: #52514e;
+  --text3: #898781;
+  --accent: #2a78d6;
+  --accent-bg: #e6f1fb;
+  --accent-text: #0C447C;
+  --success: #1baf7a;
+  --success-bg: #e1f5ee;
+  --success-text: #085041;
+  --warn: #eda100;
+  --warn-bg: #faeeda;
+  --warn-text: #633806;
+  --danger: #e34948;
+  --danger-bg: #fcebeb;
+  --danger-text: #791F1F;
+  --radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --surface: #1e1e1c;
+    --surface2: #272725;
+    --border: rgba(255,255,255,0.10);
+    --border-strong: rgba(255,255,255,0.18);
+    --text: #f0efe8;
+    --text2: #b4b2a9;
+    --text3: #737270;
+    --accent: #3987e5;
+    --accent-bg: #0d2340;
+    --accent-text: #85b7eb;
+    --success: #1baf7a;
+    --success-bg: #04342c;
+    --success-text: #5dcaa5;
+    --warn: #c98500;
+    --warn-bg: #412402;
+    --warn-text: #fac775;
+    --danger: #e66767;
+    --danger-bg: #501313;
+    --danger-text: #f09595;
+  }
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* SIDEBAR */
+.sidebar { width: 224px; min-width: 224px; background: var(--surface); border-right: 0.5px solid var(--border); overflow-y: auto; display: flex; flex-direction: column; }
+.sidebar-logo { padding: 16px 16px 12px; border-bottom: 0.5px solid var(--border); }
+.sidebar-logo h1 { font-size: 14px; font-weight: 500; color: var(--text); }
+.sidebar-logo p { font-size: 11px; color: var(--text3); margin-top: 3px; }
+.nav-section { padding: 8px 0; }
+.nav-section + .nav-section { border-top: 0.5px solid var(--border); }
+.nav-label { font-size: 10px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 14px 3px; }
+.nav-btn { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 14px; font-size: 13px; color: var(--text2); background: transparent; border: none; cursor: pointer; text-align: left; transition: background 0.12s, color 0.12s; }
+.nav-btn svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.7; }
+.nav-btn:hover { background: var(--surface2); color: var(--text); }
+.nav-btn.active { background: var(--accent-bg); color: var(--accent-text); font-weight: 500; }
+.nav-btn.active svg { opacity: 1; }
+
+/* MAIN */
+.main { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+.tab-bar { display: flex; border-bottom: 0.5px solid var(--border); background: var(--surface); padding: 0 20px; gap: 0; }
+.tab { padding: 11px 16px; font-size: 13px; color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; white-space: nowrap; }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+.tab:hover:not(.active) { color: var(--text2); }
+.content { flex: 1; overflow-y: auto; padding: 20px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* CARDS */
+.card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+.card-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.card-title svg { color: var(--accent); width: 18px; height: 18px; }
+
+/* BADGES */
+.badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 99px; font-size: 10px; font-weight: 500; }
+.badge-blue  { background: var(--accent-bg); color: var(--accent-text); }
+.badge-green { background: var(--success-bg); color: var(--success-text); }
+.badge-amber { background: var(--warn-bg); color: var(--warn-text); }
+.badge-red   { background: var(--danger-bg); color: var(--danger-text); }
+
+/* SLIDERS */
+.slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.slider-label { font-size: 12px; color: var(--text2); min-width: 160px; line-height: 1.3; }
+.slider-label small { display: block; font-size: 10px; color: var(--text3); }
+.slider-row input[type=range] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+.slider-val { font-size: 13px; font-weight: 500; color: var(--text); min-width: 56px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* METRICS */
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.metric-card { background: var(--surface2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px 13px; }
+.metric-label { font-size: 11px; color: var(--text3); margin-bottom: 5px; }
+.metric-value { font-size: 22px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* INFO BOXES */
+.info-box    { background: var(--accent-bg); border: 0.5px solid var(--accent); border-radius: var(--radius); padding: 11px 14px; font-size: 12px; color: var(--accent-text); margin-bottom: 14px; line-height: 1.6; }
+.warn-box    { background: var(--warn-bg); border: 0.5px solid var(--warn); border-radius: var(--radius); padding: 11px 14px; font-size: 12px; color: var(--warn-text); margin-bottom: 14px; line-height: 1.6; }
+.success-box { background: var(--success-bg); border: 0.5px solid var(--success); border-radius: var(--radius); padding: 11px 14px; font-size: 12px; color: var(--success-text); margin-bottom: 14px; line-height: 1.6; }
+.danger-box  { background: var(--danger-bg); border: 0.5px solid var(--danger); border-radius: var(--radius); padding: 11px 14px; font-size: 12px; color: var(--danger-text); margin-bottom: 14px; line-height: 1.6; }
+
+/* VIZ */
+.viz-area { border: 0.5px solid var(--border); border-radius: var(--radius); background: var(--surface2); overflow: hidden; min-height: 200px; }
+.viz-area canvas { display: block; }
+
+/* Q CARDS */
+.q-card { background: var(--surface2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+.q-card:hover { border-color: var(--accent); }
+.q-text { font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 10px; }
+.q-answer { font-size: 12px; color: var(--success-text); line-height: 1.6; padding: 10px 12px; background: var(--success-bg); border-radius: var(--radius); display: none; margin-bottom: 8px; }
+.q-answer.shown { display: block; }
+.reveal-btn { font-size: 12px; padding: 5px 12px; border: 0.5px solid var(--border-strong); border-radius: var(--radius); background: transparent; color: var(--text2); cursor: pointer; transition: background 0.12s; }
+.reveal-btn:hover { background: var(--surface); }
+
+/* ALTERNATIVES */
+.alt-item { background: var(--surface2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; position: relative; }
+.alt-item.best { border-color: var(--accent); border-width: 1.5px; }
+.best-tag { position: absolute; top: 10px; right: 10px; font-size: 10px; background: var(--accent-bg); color: var(--accent-text); padding: 2px 8px; border-radius: 99px; font-weight: 500; }
+.alt-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.alt-desc { font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+.alt-when { font-size: 11px; color: var(--text3); margin-bottom: 8px; }
+.compare-bar { height: 6px; border-radius: 3px; background: var(--surface); margin-top: 3px; overflow: hidden; flex: 1; }
+.compare-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+/* UPLOAD */
+.upload-zone { border: 1.5px dashed var(--border-strong); border-radius: var(--radius); padding: 28px; text-align: center; cursor: pointer; transition: all 0.2s; }
+.upload-zone:hover { border-color: var(--accent); background: var(--accent-bg); }
+.upload-zone p { font-size: 13px; color: var(--text2); margin-top: 10px; }
+.upload-zone small { font-size: 11px; color: var(--text3); display: block; margin-top: 4px; }
+
+/* TABLE */
+.data-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+.data-table th { background: var(--surface2); padding: 7px 10px; text-align: left; color: var(--text3); font-weight: 500; border-bottom: 0.5px solid var(--border); white-space: nowrap; }
+.data-table td { padding: 6px 10px; border-bottom: 0.5px solid var(--border); color: var(--text2); }
+.data-table tr:hover td { background: var(--surface2); }
+
+/* BUTTONS */
+.btn { font-size: 12px; padding: 6px 14px; border: 0.5px solid var(--border-strong); border-radius: var(--radius); background: transparent; color: var(--text2); cursor: pointer; transition: background 0.12s; }
+.btn:hover { background: var(--surface2); }
+.btn-accent  { background: var(--accent-bg); color: var(--accent-text); border-color: var(--accent); }
+.btn-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success); }
+.btn-warn    { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn); }
+.btn-danger  { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger); }
+
+/* ISSUE ROW */
+.issue-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 0.5px solid var(--border); gap: 12px; }
+.issue-row:last-child { border-bottom: none; }
+
+/* PROGRESS */
+.progress-track { height: 8px; border-radius: 4px; background: var(--surface2); overflow: hidden; flex: 1; }
+.progress-fill  { height: 100%; border-radius: 4px; background: var(--accent); transition: width 0.5s ease; }
+
+/* QUIZ */
+.quiz-opt { display: flex; gap: 10px; margin-top: 16px; }
+.quiz-opt button { flex: 1; padding: 10px; font-size: 13px; border-radius: var(--radius); border: 0.5px solid var(--border-strong); cursor: pointer; font-family: inherit; transition: background 0.15s; }
+.quiz-opt .opt-yes { background: var(--success-bg); color: var(--success-text); border-color: var(--success); }
+.quiz-opt .opt-no  { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger); }
+.quiz-opt button:hover { filter: brightness(0.95); }
+
+/* GRID */
+.two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+select { font-size: 12px; padding: 5px 10px; border: 0.5px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <h1>ML Mülakat Hazırlık</h1>
+      <p>230+ Soru · 17 Bölüm · v2.1</p>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Algoritmalar</div>
+      <button class="nav-btn active" onclick="showAlgo('regression')" id="nav-regression">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Doğrusal Regresyon
+      </button>
+      <button class="nav-btn" onclick="showAlgo('ridge')" id="nav-ridge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+        Ridge / Lasso
+      </button>
+      <button class="nav-btn" onclick="showAlgo('svm')" id="nav-svm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        SVM
+      </button>
+      <button class="nav-btn" onclick="showAlgo('kmeans')" id="nav-kmeans">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><line x1="7" y1="6" x2="10" y2="11"/><line x1="17" y1="6" x2="14" y2="11"/><line x1="7" y1="18" x2="10" y2="13"/><line x1="17" y1="18" x2="14" y2="13"/></svg>
+        K-Means
+      </button>
+      <button class="nav-btn" onclick="showAlgo('rf')" id="nav-rf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"/></svg>
+        Random Forest
+      </button>
+      <button class="nav-btn" onclick="showAlgo('nn')" id="nav-nn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="19" cy="8" r="2"/><circle cx="19" cy="16" r="2"/><line x1="7" y1="6" x2="10" y2="5"/><line x1="7" y1="6" x2="10" y2="12"/><line x1="7" y1="12" x2="10" y2="4"/><line x1="7" y1="12" x2="10" y2="12"/><line x1="7" y1="12" x2="10" y2="20"/><line x1="7" y1="18" x2="10" y2="12"/><line x1="7" y1="18" x2="10" y2="20"/><line x1="14" y1="4" x2="17" y2="8"/><line x1="14" y1="4" x2="17" y2="16"/><line x1="14" y1="12" x2="17" y2="8"/><line x1="14" y1="12" x2="17" y2="16"/><line x1="14" y1="20" x2="17" y2="16"/></svg>
+        Neural Network
+      </button>
+      <button class="nav-btn" onclick="showAlgo('dt')" id="nav-dt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 7c-3 0-6 1-6 4s3 4 6 4 6-1 6-4-3-4-6-4z"/><path d="M6 11v2c0 2 1 3 2 4M18 11v2c0 2-1 3-2 4M8 21h8"/></svg>
+        Decision Tree
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Araçlar</div>
+      <button class="nav-btn" onclick="showView('dataset')" id="nav-dataset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        Kendi Datam
+      </button>
+      <button class="nav-btn" onclick="showView('quiz')" id="nav-quiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        Quiz Modu
+      </button>
+      <button class="nav-btn" onclick="showView('theory')" id="nav-theory">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Teori Notları
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- TAB BAR -->
+    <div class="tab-bar" id="tab-bar">
+      <div class="tab active" onclick="switchTab('parametreler')" id="tab-parametreler">⚙️ Parametreler & Görsel</div>
+      <div class="tab" onclick="switchTab('alternatifler')" id="tab-alternatifler">🔀 Alternatifler</div>
+      <div class="tab" onclick="switchTab('sorular')" id="tab-sorular">❓ Mülakat Soruları</div>
+    </div>
+
+    <div class="content">
+      <!-- PARAMETRELER -->
+      <div class="panel active" id="panel-parametreler">
+        <div id="algo-content"></div>
+      </div>
+
+      <!-- ALTERNATİFLER -->
+      <div class="panel" id="panel-alternatifler">
+        <div id="alt-content"></div>
+      </div>
+
+      <!-- SORULAR -->
+      <div class="panel" id="panel-sorular">
+        <div id="q-content"></div>
+      </div>
+
+      <!-- DATASET -->
+      <div class="panel" id="panel-dataset">
+        <div class="card">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Kendi Veri Setini Yükle
+          </div>
+          <div class="upload-zone" onclick="document.getElementById('file-input').click()" id="upload-zone">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto;display:block;color:var(--text3)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <p><strong>CSV veya JSON dosyası seç</strong></p>
+            <small>veya buraya sürükle bırak · Desteklenen: .csv, .json, .txt</small>
+          </div>
+          <input type="file" id="file-input" accept=".csv,.json,.txt" style="display:none" onchange="handleFile(event)">
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-accent" onclick="loadSampleData('iris')">📊 Örnek: Iris</button>
+            <button class="btn btn-accent" onclick="loadSampleData('housing')">🏠 Örnek: Housing</button>
+            <button class="btn btn-accent" onclick="loadSampleData('imbalanced')">⚠️ Örnek: İmbalanced</button>
+            <button class="btn btn-accent" onclick="loadSampleData('regression')">📈 Örnek: Regresyon</button>
+          </div>
+        </div>
+        <div id="dataset-analysis"></div>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="panel" id="panel-quiz">
+        <div id="quiz-content"></div>
+      </div>
+
+      <!-- THEORY -->
+      <div class="panel" id="panel-theory">
+        <div id="theory-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── DATA ─────────────────────────────────────────────────────────── */
+const ALGOS = {
+  regression: {
+    name: 'Doğrusal Regresyon (OLS)',
+    tags: ['supervised', 'regression', 'linear'],
+    desc: 'En küçük kareler yöntemi: β = (XᵀX)⁻¹Xᵀy. Artıkların karesini minimize eder.',
+    theory: `**OLS:** β = (X'X)⁻¹X'y — artıkların karesinin toplamını minimize eder.
+**BLUE (Gauss-Markov):** Doğrusallık, rastgele örnekleme, no multicollinearity, E(ε|X)=0, Var(ε|X)=σ²I.
+**Hata decomposition:** MSE = Bias² + Variance + Irreducible Noise.
+**Yorumlama:** βᵢ = diğer her şey sabitken xᵢ'deki 1 birim artışın y'ye etkisi.`,
+    params: [
+      { id: 'n', label: 'Örnek sayısı (n)', min: 20, max: 400, step: 10, val: 100 },
+      { id: 'noise', label: 'Gürültü seviyesi (0–100)', min: 0, max: 100, step: 1, val: 20 },
+      { id: 'degree', label: 'Polinom derecesi', min: 1, max: 6, step: 1, val: 1, note: '1=linear, >2 overfit riski' },
+    ],
+    compute(p) {
+      const r2 = Math.max(0, 1 - (p.noise / 100) * (p.noise / 100) * Math.pow(p.degree, 0.4)).toFixed(3);
+      const rmse = (p.noise * 0.25 * Math.sqrt(p.degree)).toFixed(2);
+      const overfitRisk = p.degree > 3 && p.n < 80 ? '🔴 Yüksek' : p.degree > 2 ? '🟡 Orta' : '🟢 Düşük';
+      return { 'R²': r2, 'RMSE': rmse, 'Overfit Riski': overfitRisk, 'Bias': p.degree < 3 ? 'Yüksek' : 'Düşük', 'Variance': p.degree > 2 ? 'Yüksek' : 'Düşük' };
+    },
+    renderViz(p, metrics, el) {
+      const W = 560, H = 220;
+      el.innerHTML = `<canvas id="viz-c" width="${W}" height="${H}"></canvas>`;
+      const c = document.getElementById('viz-c'), ctx = c.getContext('2d');
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      ctx.fillStyle = isDark ? '#1e1e1c' : '#f8f8f7';
+      ctx.fillRect(0, 0, W, H);
+      const n = Math.min(p.n, 80), noise = p.noise / 80, deg = p.degree;
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const x = (i / n) * 3.8 - 1.9;
+        const y = x * 1.8 + (Math.random() - 0.5) * noise * 12;
+        pts.push([x, y]);
+      }
+      const toX = x => (x + 2.5) / 5 * (W - 40) + 20;
+      const toY = y => H / 2 - y * 28;
+      ctx.strokeStyle = isDark ? '#2a2a28' : '#e8e8e5'; ctx.lineWidth = 0.5;
+      for (let g = -2; g <= 2; g++) {
+        ctx.beginPath(); ctx.moveTo(toX(g), 5); ctx.lineTo(toX(g), H - 5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(20, toY(g * 2)); ctx.lineTo(W - 20, toY(g * 2)); ctx.stroke();
+      }
+      ctx.fillStyle = '#2a78d6';
+      pts.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(toX(x), toY(y), 3.5, 0, Math.PI * 2); ctx.fill(); });
+      ctx.strokeStyle = '#e34948'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const x = -2.4 + i * 4.8 / 80;
+        let y = x * 1.8;
+        if (deg >= 2) y += x * x * 0.4;
+        if (deg >= 3) y -= x * x * x * 0.15;
+        if (deg >= 4) y += x * x * x * x * 0.06;
+        if (deg >= 5) y -= x * x * x * x * x * 0.02;
+        if (deg >= 6) y += x * x * x * x * x * x * 0.005;
+        if (i === 0) ctx.moveTo(toX(x), toY(y));
+        else ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+      ctx.fillStyle = isDark ? '#898781' : '#52514e';
+      ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+      ctx.fillText(`● Veri noktaları (n=${p.n})    — Fit eğrisi (derece=${deg})`, 10, H - 6);
+    },
+    insight(p, m) {
+      if (p.degree >= 4 && p.n < 80) return { type: 'warn', msg: `Derece ${p.degree} polinom + sadece ${p.n} örnek = ciddi overfitting. n artır veya degree azalt.` };
+      if (p.noise > 60) return { type: 'warn', msg: `Çok gürültülü veri (σ=${p.noise}). R²=${m['R²']} düşük. Feature engineering veya daha fazla veri gerekiyor.` };
+      return { type: 'info', msg: `R²=${m['R²']} · RMSE=${m['RMSE']} · ${m['Overfit Riski']} overfit riski. ${parseFloat(m['R²']) > 0.7 ? 'İyi model uyumu.' : 'Model uyumu zayıf.'}` };
+    },
+    questions: [
+      { q: 'OLS varsayımları ihlal edildiğinde ne yaparsınız?', a: 'Heteroskedasticity → WLS veya robust SE. Otokorelasyon → GLS/Newey-West. Multicollinearity → Ridge/PCA. Non-normality → bootstrap.' },
+      { q: 'R² vs Adjusted R² farkı nedir?', a: 'R² her yeni değişkenle artar (monoton). Adjusted R² = 1-(1-R²)(n-1)/(n-p-1) — gereksiz değişkenleri cezalandırır. Model karşılaştırmada Adjusted tercih edilir.' },
+      { q: 'Polinom regresyon neden hala "linear" model sayılır?', a: 'x, x², x³ yeni özellikler olarak eklenir, parametrelerde (β) lineerlik korunur. Özellik uzayında lineer, giriş uzayında non-linear.' },
+      { q: 'RMSE vs MAE hangisi ne zaman tercih edilir?', a: 'RMSE büyük hatalara daha hassas (kare cezası). MAE robust, outlier az etkiler. Uç değer önemli → RMSE. Robust davranış isteniyor → MAE.' },
+      { q: 'Multicollinearity nasıl tespit edilir?', a: 'VIF (Variance Inflation Factor): VIF > 10 sorunlu. Condition number, korelasyon matrisi. Çözüm: Ridge, PCA, değişken çıkarma.' },
+    ],
+    alternatives: [
+      { name: 'OLS Doğrusal Regresyon', score: 90, desc: 'Basit, yorumlanabilir, BLUE under Gauss-Markov', best: true, when: 'Varsayımlar sağlanıyorsa, p << n' },
+      { name: 'Ridge (L2)', score: 85, desc: 'Multicollinearity durumunda stabil', best: false, when: 'Çoklu bağlantı varsa' },
+      { name: 'Lasso (L1)', score: 80, desc: 'Sparse çözüm, feature selection', best: false, when: 'p >> n, bazı özellikler gereksizse' },
+      { name: 'Polynomial Regression', score: 70, desc: 'Non-linear ilişkiler, ama overfit riski', best: false, when: 'Non-linear pattern açıkça varsa' },
+      { name: 'Gradient Boosting', score: 88, desc: 'Non-linear, güçlü, tuning gerekli', best: false, when: 'Kompleks ilişkiler, büyük dataset' },
+    ],
+  },
+
+  ridge: {
+    name: 'Ridge / Lasso / Elastic Net',
+    tags: ['regularization', 'L1', 'L2'],
+    desc: 'OLS\'ye ceza terimi ekleyerek overfitting önler. L1=sparse, L2=shrinkage.',
+    theory: `**Ridge (L2):** Loss + λΣβ² → katsayıları sıfıra yaklaştırır, sıfır yapmaz. Multicollinearity çözümü.
+**Lasso (L1):** Loss + λΣ|β| → sparse solution, bazı β tam sıfır. Otomatik feature selection.
+**Elastic Net:** α·L1 + (1-α)·L2 kombinasyonu. Gruplu değişkenler için.
+**Seçim:** p >> n → Lasso. Multicollinearity → Ridge. Gruplu → Elastic Net.`,
+    params: [
+      { id: 'lambda', label: 'Lambda (λ) cezası ×10', min: 0, max: 100, step: 1, val: 15 },
+      { id: 'alpha', label: 'Alpha: L1 oranı (%)', min: 0, max: 100, step: 5, val: 0, note: '0%=Ridge · 100%=Lasso' },
+      { id: 'p', label: 'Özellik sayısı (p)', min: 5, max: 100, step: 5, val: 25 },
+    ],
+    compute(p) {
+      const lam = p.lambda / 100;
+      const alpha = p.alpha / 100;
+      const zeros = Math.floor(p.p * alpha * lam * 1.1);
+      const shrinkage = (1 - Math.exp(-lam * 3)).toFixed(2);
+      const effective = p.p - zeros;
+      const type = alpha > 0.6 ? 'Lasso (L1)' : alpha > 0.1 ? 'Elastic Net' : 'Ridge (L2)';
+      return { 'Sıfırlanan β': zeros, 'Aktif Özellik': effective, 'Shrinkage': shrinkage, 'Tip': type };
+    },
+    renderViz(p, metrics, el) {
+      const W = 560, H = 220;
+      el.innerHTML = `<canvas id="viz-c" width="${W}" height="${H}"></canvas>`;
+      const c = document.getElementById('viz-c'), ctx = c.getContext('2d');
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      ctx.fillStyle = isDark ? '#1e1e1c' : '#f8f8f7';
+      ctx.fillRect(0, 0, W, H);
+      const n = Math.min(p.p, 20);
+      const lam = p.lambda / 100;
+      const alpha = p.alpha / 100;
+      for (let i = 0; i < n; i++) {
+        const orig = (Math.sin(i * 1.3) * 0.8 + (Math.random() - 0.5) * 0.4) * 80;
+        const ridgeReduced = orig * (1 - lam * (1 - alpha) * 0.6);
+        const lassoReduced = Math.abs(orig) < lam * alpha * 60 ? 0 : orig * (1 - lam * alpha * 0.7);
+        const reduced = lassoReduced * alpha + ridgeReduced * (1 - alpha);
+        const x = 20 + i * ((W - 40) / n);
+        const mid = H / 2;
+        ctx.fillStyle = isDark ? '#3a3a38' : '#d3d1c7';
+        const oh = Math.abs(orig);
+        ctx.fillRect(x, mid - (orig > 0 ? oh : 0), 12, Math.max(oh, 1));
+        ctx.fillStyle = reduced === 0 ? '#1baf7a' : '#2a78d6';
+        const rh = Math.abs(reduced);
+        ctx.fillRect(x + 14, mid - (reduced > 0 ? rh : 0), 12, Math.max(rh, 1));
+      }
+      ctx.fillStyle = isDark ? '#898781' : '#52514e';
+      ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+      ctx.fillText('Gri=Orijinal β   Mavi=Ridge azaltılmış   Yeşil=Lasso sıfırlanmış', 10, H - 6);
+    },
+    insight(p, m) {
+      if (p.alpha === 0) return { type: 'info', msg: `Ridge (L2): tüm ${p.p} özellik korunur, katsayılar küçültülür. Shrinkage: ${m['Shrinkage']}` };
+      if (p.alpha >= 95) return { type: 'info', msg: `Lasso (L1): ${m['Sıfırlanan β']} özellik sıfırlanır. Aktif özellik: ${m['Aktif Özellik']} / ${p.p}. Feature selection otomatik.` };
+      return { type: 'info', msg: `Elastic Net (α=${p.alpha}%): ${m['Sıfırlanan β']} özellik sıfırlanır, gerisi küçültülür. Aktif: ${m['Aktif Özellik']}` };
+    },
+    questions: [
+      { q: 'Neden Lasso feature selection yapar, Ridge yapmaz?', a: 'L1\'in geometrisi: kısıt bölgesi köşeli (elmas) → çözüm genellikle koordinat eksenlerinde → bazı β=0. L2\'nin kısıt bölgesi küresel → eksene dokunmaz, β sıfıra yaklaşır ama 0 olmaz.' },
+      { q: 'λ hiperparametresini nasıl seçersiniz?', a: 'Cross-validation: farklı λ değerleri için k-fold CV hatası hesapla, minimum veren λ seç. sklearn: RidgeCV, LassoCV, ElasticNetCV bunu otomatik yapar.' },
+      { q: 'Elastic Net ne zaman tercih edilir?', a: 'İlişkili özellik grupları varken. Lasso gruptan rastgele birini seçer; Elastic Net grubu birlikte seçer. p >> n durumunda, Lasso\'nun kararsız seçimlerini dengeler.' },
+      { q: 'Ridge ile OLS arasındaki bias-variance tradeoff?', a: 'Ridge: daha yüksek bias, düşük variance. OLS: sıfır bias (BLUE), yüksek variance. λ artarken bias↑ variance↓. Optimal λ ikisini dengeler.' },
+    ],
+    alternatives: [
+      { name: 'OLS (cezasız)', score: 55, desc: 'Multicollinearity\'de kararsız, overfit', best: false, when: 'p << n, varsayımlar sağlanıyorsa' },
+      { name: 'Ridge (L2)', score: 90, desc: 'Tüm özellikleri tutar, katsayı küçültür', best: true, when: 'Multicollinearity + tüm feature önemliyse' },
+      { name: 'Lasso (L1)', score: 85, desc: 'Sparse çözüm, otomatik feature selection', best: false, when: 'p >> n, bazı featurelar gereksizse' },
+      { name: 'Elastic Net', score: 82, desc: 'L1+L2, gruplu değişken seçimi', best: false, when: 'İlişkili feature grupları varsa' },
+    ],
+  },
+
+  svm: {
+    name: 'Support Vector Machine',
+    tags: ['supervised', 'classification', 'kernel'],
+    desc: 'Maksimum margin hyperplane öğrenir. Kernel trick ile non-linear sınırlar.',
+    theory: `**Karar Kuralı:** f(x) = sign(w·x + b). Amaç: margin = 2/||w|| maksimize et.
+**Soft Margin:** min ½||w||² + C·Σξᵢ — hata toleransı.
+**Kernel Trick:** K(x,x') = φ(x)·φ(x') — yüksek boyutlu uzayda hesaplama yapmadan dot product.
+**Kernel Türleri:** Linear: x·x'. RBF: exp(-γ||x-x'||²). Poly: (x·x'+1)^d.`,
+    params: [
+      { id: 'C', label: 'C (ceza katsayısı)', min: 1, max: 100, step: 1, val: 10, note: 'Düşük: geniş margin · Yüksek: dar margin' },
+      { id: 'gamma', label: 'Gamma (kernel bant genişliği)', min: 1, max: 100, step: 1, val: 20, note: 'Yüksek: lokal etki · Düşük: global' },
+      { id: 'kernel', label: 'Kernel (0=Lin 1=RBF 2=Poly)', min: 0, max: 2, step: 1, val: 1 },
+    ],
+    compute(p) {
+      const kNames = ['Linear', 'RBF (Gaussian)', 'Polynomial'];
+      const sv = Math.max(3, Math.floor(30 / Math.sqrt(p.C) + p.gamma / 10));
+      const margin = (2 / (p.C * 0.25 + 1)).toFixed(3);
+      const complexity = p.C > 60 ? 'Yüksek' : p.C > 25 ? 'Orta' : 'Düşük';
+      return { 'Kernel': kNames[p.kernel], 'Support Vectors': sv, 'Margin': margin, 'Karmaşıklık': complexity };
+    },
+    renderViz(p, metrics, el) {
+      const W = 560, H = 220;
+      el.innerHTML = `<canvas id="viz-c" width="${W}" height="${H}"></canvas>`;
+      const c = document.getElementById('viz-c'), ctx = c.getContext('2d');
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      ctx.fillStyle = isDark ? '#1e1e1c' : '#f8f8f7';
+      ctx.fillRect(0, 0, W, H);
+      const margin = Math.max(8, 60 - p.C * 0.5);
+      const mid = W / 2;
+      ctx.fillStyle = '#2a78d699'; ctx.fillRect(0, 0, mid - margin, H);
+      ctx.fillStyle = '#e3494899'; ctx.fillRect(mid + margin, 0, W - mid - margin, H);
+      ctx.strokeStyle = '#e34948'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(mid, 0); ctx.lineTo(mid, H); ctx.stroke();
+      ctx.strokeStyle = '#2a78d6'; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(mid - margin, 0); ctx.lineTo(mid - margin, H); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(mid + margin, 0); ctx.lineTo(mid + margin, H); ctx.stroke();
+      ctx.setLineDash([]);
+      const rng = (a, b) => a + Math.random() * (b - a);
+      for (let i = 0; i < 28; i++) { ctx.fillStyle = '#2a78d6'; ctx.beginPath(); ctx.arc(rng(8, mid - margin - 6), rng(8, H - 8), 5, 0, Math.PI * 2); ctx.fill(); }
+      for (let i = 0; i < 28; i++) { ctx.fillStyle = '#e34948'; ctx.beginPath(); ctx.arc(rng(mid + margin + 6, W - 8), rng(8, H - 8), 5, 0, Math.PI * 2); ctx.fill(); }
+      const sv = Math.min(metrics['Support Vectors'], 6);
+      for (let i = 0; i < sv; i++) {
+        const x = mid + (i % 2 === 0 ? -1 : 1) * (margin + 6);
+        const y = 15 + i * 26;
+        ctx.strokeStyle = '#eda100'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = isDark ? '#898781' : '#52514e';
+      ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+      ctx.fillText(`Margin=${margin.toFixed(0)}px · Support Vectors (sarı)=${sv} · Kernel: ${metrics['Kernel']}`, 8, H - 6);
+    },
+    insight(p, m) {
+      if (p.C > 75) return { type: 'warn', msg: `C=${p.C} çok yüksek → küçük margin (${m['Margin']}), gürültüyü ezberliyor. Overfitting riski.` };
+      if (p.gamma > 70 && p.kernel === 1) return { type: 'warn', msg: `Gamma=${p.gamma} yüksek → çok lokal etki, her örnek kendi adası oluyor. Overfitting.` };
+      return { type: 'info', msg: `${m['Kernel']} kernel · ${m['Support Vectors']} SV · Margin: ${m['Margin']} · Karmaşıklık: ${m['Karmaşıklık']}` };
+    },
+    questions: [
+      { q: 'SVM\'de C parametresinin etkisi nedir?', a: 'C büyük → hard margin → her noktayı doğru sınıflandır → küçük margin → overfit. C küçük → soft margin → hata toleranslı → geniş margin → underfit.' },
+      { q: 'Kernel trick neden önemlidir?', a: 'Veriyi yüksek (sonsuz) boyutlu uzaya taşımak yerine iç çarpım K(x,x\')=φ(x)·φ(x\') hesaplanır. O(n²) bellek ve O(n³) zaman tasarrufu.' },
+      { q: 'SVM ne zaman Neural Network\'e tercih edilir?', a: 'Küçük-orta dataset (<100K), yüksek boyutlu (text, genomic), az etiketli veri, belirgin margin. NN: büyük veri, ham input (image, ses), ölçeklenebilir.' },
+      { q: 'SVM regresyon (SVR) nasıl çalışır?', a: 'ε-tube: |y - f(x)| < ε olduğu sürece hata yok. Tube dışı noktalar cezalandırılır. C ve ε hiperparametreleri.' },
+    ],
+    alternatives: [
+      { name: 'Logistic Regression', score: 75, desc: 'Hızlı, probabilistik çıktı, yorumlanabilir', best: false, when: 'Büyük dataset, lineer sınır, prob gerekli' },
+      { name: 'SVM (RBF)', score: 90, desc: 'Güçlü, kernel trick, küçük-orta dataset', best: true, when: 'Non-linear + küçük-orta dataset' },
+      { name: 'Random Forest', score: 85, desc: 'Ensemble, robust, büyük dataset', best: false, when: 'Büyük dataset, yorumlanabilirlik' },
+      { name: 'Neural Network', score: 88, desc: 'Çok güçlü, büyük veri gerekli', best: false, when: 'Büyük veri, karmaşık örüntüler' },
+    ],
+  },
+
+  kmeans: {
+    name: 'K-Means Kümeleme',
+    tags: ['unsupervised', 'clustering'],
+    desc: 'K centroid noktasına en yakın örnekleri iteratif olarak atar ve günceller.',
+    theory: `**Algoritma:** 1) K centroid seç. 2) Her örneği en yakın centroid'e ata. 3) Centroid'leri güncelle. 4) Değişmeyene kadar tekrar.
+**Objective:** Inertia = Σ||xᵢ - μₖ||² minimize et.
+**Başlatma:** K-means++ — ilk centroid'ler birbirinden uzak seçilir.
+**Seçim kriteri:** Elbow (inertia vs K), Silhouette score [-1,1], BIC/AIC (GMM için).`,
+    params: [
+      { id: 'k', label: 'Küme sayısı (K)', min: 2, max: 10, step: 1, val: 3 },
+      { id: 'n', label: 'Örnek sayısı', min: 30, max: 300, step: 10, val: 120 },
+      { id: 'spread', label: 'Küme yayılımı (σ)', min: 5, max: 60, step: 1, val: 18, note: 'Düşük: net ayrım · Yüksek: örtüşme' },
+    ],
+    compute(p) {
+      const inertia = (p.spread * p.n / (p.k * 8)).toFixed(1);
+      const sil = Math.max(-0.1, Math.min(0.95, 0.9 - p.spread / 80 + (p.k < 6 ? 0.05 : -0.15))).toFixed(2);
+      const optK = p.spread > 35 ? p.k + 1 : p.k;
+      return { 'Inertia': inertia, 'Silhouette': sil, 'Önerilen K': optK, 'Kalite': parseFloat(sil) > 0.5 ? '🟢 İyi' : parseFloat(sil) > 0.25 ? '🟡 Orta' : '🔴 Zayıf' };
+    },
+    renderViz(p, metrics, el) {
+      const W = 560, H = 220;
+      el.innerHTML = `<canvas id="viz-c" width="${W}" height="${H}"></canvas>`;
+      const c = document.getElementById('viz-c'), ctx = c.getContext('2d');
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      ctx.fillStyle = isDark ? '#1e1e1c' : '#f8f8f7';
+      ctx.fillRect(0, 0, W, H);
+      const colors = ['#2a78d6','#e34948','#1baf7a','#eda100','#4a3aa7','#e87ba4','#eb6834','#8B5CF6','#06B6D4','#84CC16'];
+      const centers = Array.from({length: p.k}, (_, k) => [
+        60 + (k / Math.max(p.k - 1, 1)) * (W - 120) + (Math.random() - 0.5) * 30,
+        40 + (Math.sin(k * 1.1) * 0.5 + 0.5) * (H - 80) + (Math.random() - 0.5) * 20,
+      ]);
+      const pp = Math.floor(p.n / p.k);
+      for (let k = 0; k < p.k; k++) {
+        const [cx, cy] = centers[k];
+        for (let i = 0; i < pp; i++) {
+          const x = cx + (Math.random() - 0.5) * p.spread * 3;
+          const y = cy + (Math.random() - 0.5) * p.spread * 3;
+          ctx.fillStyle = colors[k] + 'aa';
+          ctx.beginPath(); ctx.arc(Math.max(5, Math.min(W-5, x)), Math.max(5, Math.min(H-14, y)), 4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = colors[k];
+        ctx.beginPath(); ctx.arc(centers[k][0], centers[k][1], 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('C', centers[k][0], centers[k][1] + 3);
+        ctx.textAlign = 'left';
+      }
+      ctx.fillStyle = isDark ? '#898781' : '#52514e';
+      ctx.font = '11px system-ui';
+      ctx.fillText(`K=${p.k} · Silhouette=${metrics['Silhouette']} · Inertia=${metrics['Inertia']} · Kalite: ${metrics['Kalite']}`, 8, H - 4);
+    },
+    insight(p, m) {
+      if (p.k > 7) return { type: 'warn', msg: `K=${p.k} büyük. Elbow grafiğinde dirsek noktasını bul. Silhouette=${m['Silhouette']} → Önerilen: ${m['Önerilen K']}` };
+      if (parseFloat(m['Silhouette']) < 0.25) return { type: 'warn', msg: `Silhouette=${m['Silhouette']} çok düşük → kümeler iyi ayrışmıyor. K değiştir veya DBSCAN dene.` };
+      return { type: 'info', msg: `K=${p.k} · Silhouette=${m['Silhouette']} · Inertia=${m['Inertia']} · ${m['Kalite']} kümeleme kalitesi.` };
+    },
+    questions: [
+      { q: 'K-Means\'te optimal K nasıl seçilir?', a: 'Elbow method: inertia vs K grafiğinde "dirsek" noktası. Silhouette score: [-1,1] arası, yüksek iyi. Gap statistic. Domain knowledge.' },
+      { q: 'K-Means\'in varsayımları ve kısıtları nelerdir?', a: 'Küresel şekil varsayımı, benzer boyut/yoğunluk, K önceden belirlenmeli, outlier\'a duyarlı, Euclidean mesafe, lokal minima riski.' },
+      { q: 'DBSCAN ne zaman K-Means\'e üstündür?', a: 'Küresel olmayan şekiller (spiral, hilal), bilinmeyen K sayısı, outlier tespiti, farklı yoğunluklu bölgeler. K-Means üstünlüğü: hız, ölçeklenebilirlik.' },
+      { q: 'K-Means++ neden standart K-Means\'ten iyi?', a: 'İlk centroid\'leri birbirinden uzak seçer (olasılıksal). Standart rastgele başlatma yerine. Yakınsama hızı ↑, local minima riski ↓.' },
+    ],
+    alternatives: [
+      { name: 'K-Means', score: 85, desc: 'Hızlı, basit, küresel kümeler', best: true, when: 'Küresel kümeler, K biliniyorsa' },
+      { name: 'DBSCAN', score: 80, desc: 'Şekil bağımsız, outlier detection, K gerekmez', best: false, when: 'Karmaşık şekiller, noise var' },
+      { name: 'Hierarchical (Aggl.)', score: 72, desc: 'Dendrogram, K post-hoc seçilebilir', best: false, when: 'Küçük dataset, hiyerarşi isteniyor' },
+      { name: 'GMM (EM)', score: 78, desc: 'Soft assignment, probabilistik, eliptik', best: false, when: 'Örtüşen kümeler, belirsizlik var' },
+    ],
+  },
+
+  rf: {
+    name: 'Random Forest',
+    tags: ['ensemble', 'bagging', 'trees'],
+    desc: 'Paralel bootstrap ağaçlar + feature randomness + voting/averaging.',
+    theory: `**Bagging:** N ağaç paralel eğitilir, her biri bootstrap verisi kullanır (~%63).
+**Feature Randomness:** Her split\'te √p (sınıflandırma) veya p/3 (regresyon) özellik rassal seçilir.
+**OOB Error:** Kalan %37 veri her ağaç için validation set olarak kullanılır.
+**Feature Importance:** Her split\'teki impurity azalmasını özelliklere göre biriktir.`,
+    params: [
+      { id: 'trees', label: 'Ağaç sayısı (n_estimators)', min: 10, max: 500, step: 10, val: 100, note: '>100\'de OOB stabilize olur' },
+      { id: 'depth', label: 'Max derinlik', min: 1, max: 20, step: 1, val: 8 },
+      { id: 'features', label: 'Max features (%)', min: 10, max: 100, step: 5, val: 50, note: '√p = sınıflandırma default' },
+    ],
+    compute(p) {
+      const oob = Math.max(2, (28 - p.trees * 0.04 - p.depth * 0.6 + (100 - p.features) * 0.08)).toFixed(1);
+      const time = ((p.trees * p.depth) / 300).toFixed(2);
+      const diversity = Math.max(1, 10 - p.features / 15).toFixed(1);
+      return { 'OOB Error': oob + '%', 'Eğitim Süresi': '~' + time + 's', 'Tree Çeşitlilik': diversity, 'Ağaç Sayısı': p.trees };
+    },
+    renderViz(p, metrics, el) {
+      const W = 560, H = 220;
+      el.innerHTML = `<canvas id="viz-c" width="${W}" height="${H}"></canvas>`;
+      const c = document.getElementById('viz-c'), ctx = c.getContext('2d');
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      ctx.fillStyle = isDark ? '#1e1e1c' : '#f8f8f7';
+      ctx.fillRect(0, 0, W, H);
+      const nShow = Math.min(p.trees, 14);
+      const depth = Math.min(p.depth, 5);
+      const tw = Math.floor((W - 20) / nShow);
+      const drawNode = (ctx, nx, ny, d, maxD) => {
+        if (d > maxD || ny > H - 18) return;
+        ctx.fillStyle = d === maxD ? '#1baf7a' : '#2a78d6';
+        ctx.beginPath(); ctx.arc(nx, ny, 4, 0, Math.PI * 2); ctx.fill();
+        if (d < maxD && ny + 20 < H - 15) {
+          const sp = Math.max(4, (maxD - d) * 7);
+          ctx.strokeStyle = isDark ? '#3a3a38' : '#d3d1c7'; ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.moveTo(nx, ny); ctx.lineTo(nx - sp, ny + 20); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(nx, ny); ctx.lineTo(nx + sp, ny + 20); ctx.stroke();
+          drawNode(ctx, nx - sp, ny + 20, d + 1, maxD);
+          drawNode(ctx, nx + sp, ny + 20, d + 1, maxD);
+        }
+      };
+      for (let t = 0; t < nShow; t++) {
+        drawNode(ctx, 10 + t * tw + tw / 2, 14, 0, depth);
+      }
+      ctx.fillStyle = isDark ? '#898781' : '#52514e';
+      ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+      ctx.fillText(`${nShow} ağaç gösteriliyor (toplam ${p.trees}) · Derinlik: ${depth} · Mavi=iç düğüm · Yeşil=yaprak`, 8, H - 4);
+    },
+    insight(p, m) {
+      if (p.trees < 30) return { type: 'warn', msg: `${p.trees} ağaç az → OOB kararsız. En az 100 ağaç ile stabilize olur. Şu an OOB: ${m['OOB Error']}` };
+      if (p.depth > 15) return { type: 'info', msg: `Derin ağaçlar (depth=${p.depth}) overfit eder ama ensemble bunu dengeler. OOB: ${m['OOB Error']}` };
+      return { type: 'info', msg: `${p.trees} ağaç · OOB Error: ${m['OOB Error']} · Eğitim: ${m['Eğitim Süresi']} · Çeşitlilik skoru: ${m['Tree Çeşitlilik']}` };
+    },
+    questions: [
+      { q: 'Random Forest neden Out-of-Bag error hesaplayabilir?', a: 'Her ağaç bootstrap örnekleme ile ~%63 veriyi görür. Kalan ~%37 (OOB) o ağaç için validation olarak kullanılır. Tüm tahminler birleşince CV\'ye gerek kalmaz.' },
+      { q: 'RF vs XGBoost ne zaman hangisi seçilir?', a: 'RF: hızlı baseline, az hyperparameter, robust, paralel eğitim, yorumlanabilir feature importance. XGB: maksimum performans, dikkatli tuning, tabular SOTA, sequence olarak öğrenir.' },
+      { q: 'Feature importance RF\'te nasıl hesaplanır ve kısıtı nedir?', a: 'Mean Decrease Impurity: her split\'teki Gini/entropy azalması. Kısıt: yüksek kardinaliteli ve sürekli özellikleri favori eder. Permutation importance daha güvenilir ama yavaş.' },
+      { q: 'Bagging neden variance azaltır?', a: 'N bağımsız tahmininin ortalaması alınır. Var(X̄) = Var(X)/N. Ağaçlar mükemmel bağımsız olmasa da (korelasyon ρ), Var = ρσ² + (1-ρ)σ²/N. Feature randomness ρ\'yı düşürür.' },
+    ],
+    alternatives: [
+      { name: 'Decision Tree', score: 60, desc: 'Yorumlanabilir ama unstable, overfit', best: false, when: 'Yorumlanabilirlik kritik, küçük dataset' },
+      { name: 'Random Forest', score: 88, desc: 'Paralel, robust, OOB error, feature importance', best: true, when: 'Hızlı baseline, tabular data' },
+      { name: 'XGBoost', score: 93, desc: 'SOTA tabular, dikkatli tuning gerekir', best: false, when: 'Maksimum performans, yarışma' },
+      { name: 'LightGBM', score: 91, desc: 'Çok hızlı, büyük dataset, leaf-wise büyüme', best: false, when: 'Büyük dataset, hız kritik' },
+    ],
+  },
+
+  nn: {
+    name: 'Neural Network (MLP)',
+    tags: ['deep learning', 'supervised', 'backprop'],
+    desc: 'Katmanlı non-linear öğrenme. Geri yayılım ve gradient descent.',
+    theory: `**Forward Pass:** z = Wx + b, a = f(z). Her katman lineer dönüşüm + aktivasyon.
+**Backprop:** ∂L/∂W = δ·aᵀ — chain rule ile gradientler hesaplanır.
+**Aktivasyon:** ReLU f(z)=max(0,z) — vanishing gradient çözer. Sigmoid/tanh: doygunluk.
+**Regularization:** Dropout (eğitimde nöron sıfırlama), L2 weight decay, batch normalization.`,
+    params: [
+      { id: 'lr', label: 'Learning rate (×10⁻³)', min: 1, max: 100, step: 1, val: 10, note: 'Yüksek=diverge · Düşük=yavaş' },
+      { id: 'layers', label: 'Gizli katman sayısı', min: 1, max: 8, step: 1, val: 3 },
+      { id: 'dropout', label: 'Dropout oranı (%)', min: 0, max: 80, step: 5, val: 20 },
+    ],
+    compute(p) {
+      const lr = p.lr / 1000;
+      const conv = lr > 0.05 ? '🔴 Diverge riski' : lr < 0.001 ? '🟡 Yavaş yakınsama' : '🟢 Optimal bölge';
+      const reg = p.dropout > 55 ? '🔴 Aşırı dropout' : p.dropout > 15 ? '🟢 İyi regularization' : '🟡 Zayıf regularization';
+      const epochs = Math.max(10, Math.floor(200 / (p.lr * 0.08 + 1)));
+      return { 'Learning Rate': lr.toFixed(4), 'Yakınsama': conv, 'Regularization': reg, 'Tahmini Epoch': epochs };
+    },
+    renderViz(p, metrics, el) {
+      const W = 560, H = 220;
+      el.innerHTML = `<canvas id="viz-c" width="${W}" height="${H}"></canvas>`;
+      const c = document.getElementById('viz-c'), ctx = c.getContext('2d');
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      ctx.fillStyle = isDark ? '#1e1e1c' : '#f8f8f7';
+      ctx.fillRect(0, 0, W, H);
+      const layers = [3, ...Array(p.layers).fill(Math.min(6, 5)), 2];
+      const nL = layers.length;
+      const lx = i => 30 + i * ((W - 60) / (nL - 1));
+      const ny = (j, total) => 20 + j * ((H - 40) / (total - 1));
+      for (let l = 0; l < nL - 1; l++) {
+        for (let i = 0; i < layers[l]; i++) {
+          for (let j = 0; j < layers[l + 1]; j++) {
+            const drop = l > 0 && l < nL - 1 && Math.random() < p.dropout / 100;
+            ctx.strokeStyle = drop ? (isDark ? '#2e2e2c' : '#e8e8e5') : (isDark ? '#3a3a38' : '#d3d1c7');
+            ctx.setLineDash(drop ? [2, 3] : []);
+            ctx.lineWidth = 0.8;
+            ctx.beginPath(); ctx.moveTo(lx(l), ny(i, layers[l])); ctx.lineTo(lx(l+1), ny(j, layers[l+1])); ctx.stroke();
+          }
+        }
+      }
+      ctx.setLineDash([]);
+      for (let l = 0; l < nL; l++) {
+        for (let i = 0; i < layers[l]; i++) {
+          const drop = l > 0 && l < nL - 1 && Math.random() < p.dropout / 100;
+          ctx.fillStyle = drop ? (isDark ? '#2e2e2c' : '#e8e8e5') : l === 0 ? '#1baf7a' : l === nL - 1 ? '#e34948' : '#2a78d6';
+          ctx.beginPath(); ctx.arc(lx(l), ny(i, layers[l]), 9, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.fillStyle = isDark ? '#898781' : '#52514e';
+      ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+      ctx.fillText(`LR=${(p.lr/1000).toFixed(3)} · Dropout=${p.dropout}% · Soluk=kapatılan nöron · Kırmızı=çıkış · Yeşil=giriş`, 8, H - 4);
+    },
+    insight(p, m) {
+      if (p.lr > 70) return { type: 'warn', msg: `LR=${(p.lr/1000).toFixed(3)} çok yüksek → gradient diverge olabilir. 1e-3 ile başla, warmup + cosine decay kullan.` };
+      if (p.dropout > 60) return { type: 'warn', msg: `Dropout %${p.dropout} aşırı → underfitting riski. 0.2–0.5 arası tercih edilir.` };
+      return { type: 'info', msg: `${p.layers} gizli katman · LR: ${m['Learning Rate']} (${m['Yakınsama']}) · ${m['Regularization']}` };
+    },
+    questions: [
+      { q: 'Vanishing gradient problemi nedir ve çözümleri?', a: 'Sigmoid/tanh türevleri ≤0.25 → chain rule çarpımı exponentially küçülür. Çözüm: ReLU aktivasyon, batch normalization, residual connections (ResNet), He initialization.' },
+      { q: 'Batch vs Mini-batch vs SGD farkı?', a: 'Full Batch: tüm veri, kararlı gradient, yavaş. Mini-batch (32-512): standart, GPU paralel, iyi balance. SGD: tek örnek, gürültülü ama local minima\'dan kaçış.' },
+      { q: 'Learning rate warm-up neden kullanılır?', a: 'Eğitim başında parametre random → büyük gradient → diverge riski. Warm-up: LR\'yi yavaş artır (0 → hedef). Sonra cosine/step decay ile düşür.' },
+      { q: 'Dropout nasıl overfitting önler?', a: 'Eğitimde her nöron p olasılığıyla sıfırlanır → ağaç farklı subset\'lerle eğitilir → ensemble etkisi. Test: nöron ağırlıkları (1-p) ile ölçeklenir.' },
+    ],
+    alternatives: [
+      { name: 'MLP (Vanilla NN)', score: 78, desc: 'Basit, tabular data için', best: false, when: 'Küçük-orta dataset, tabular' },
+      { name: 'CNN', score: 94, desc: 'Görüntü, ses, local pattern', best: false, when: 'Image/signal/time-series data' },
+      { name: 'ResNet', score: 92, desc: 'Derin ağ, residual connections', best: true, when: 'Derin mimari, CV tasks' },
+      { name: 'Transformer', score: 96, desc: 'Attention, NLP ve vision SOTA', best: false, when: 'Büyük veri, NLP, multimodal' },
+    ],
+  },
+
+  dt: {
+    name: 'Decision Tree',
+    tags: ['supervised', 'tree', 'interpretable'],
+    desc: 'Özellik eşiğine göre özyinelemeli bölünme. En yorumlanabilir model.',
+    theory: `**Split Kriteri:** Gini=1-Σpᵢ² (CART), Entropy=-Σpᵢlog(pᵢ) (C4.5). En yüksek Information Gain.
+**Information Gain:** IG = H(parent) - Σ(nₖ/n)·H(child).
+**Pruning:** Pre: max_depth, min_samples. Post: cost-complexity (α) ceza ile gereksiz dalları kes.
+**Kompleksite:** O(n·p·log n) eğitim. Karar kuralları doğrusal dilde ifade edilebilir.`,
+    params: [
+      { id: 'depth', label: 'Max derinlik', min: 1, max: 12, step: 1, val: 4, note: 'Düşük=basit · Yüksek=overfit' },
+      { id: 'min_samples', label: 'Min samples leaf', min: 1, max: 50, step: 1, val: 5, note: 'Yüksek=daha az split=daha az overfit' },
+      { id: 'criterion', label: 'Kriter (0=Gini 1=Entropy)', min: 0, max: 1, step: 1, val: 0 },
+    ],
+    compute(p) {
+      const leaves = Math.min(Math.pow(2, p.depth), 512);
+      const trainAcc = Math.min(99, 70 + p.depth * 3 - p.min_samples * 0.3).toFixed(1);
+      const valAcc = Math.min(95, trainAcc - Math.max(0, (p.depth - 4) * 5 - p.min_samples * 0.5)).toFixed(1);
+      const gap = (trainAcc - valAcc).toFixed(1);
+      return { 'Maksimum Yaprak': leaves, 'Train Acc~': trainAcc + '%', 'Val Acc~': valAcc + '%', 'Overfit Gap': gap + '%', 'Kriter': p.criterion === 0 ? 'Gini' : 'Entropy' };
+    },
+    renderViz(p, metrics, el) {
+      const W = 560, H = 220;
+      el.innerHTML = `<canvas id="viz-c" width="${W}" height="${H}"></canvas>`;
+      const c = document.getElementById('viz-c'), ctx = c.getContext('2d');
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      ctx.fillStyle = isDark ? '#1e1e1c' : '#f8f8f7'; ctx.fillRect(0, 0, W, H);
+      const draw = (nx, ny, d, maxD, w) => {
+        if (d > maxD || ny > H - 20) return;
+        const isLeaf = d === maxD;
+        ctx.fillStyle = isLeaf ? '#1baf7a' : '#2a78d6';
+        ctx.beginPath(); ctx.roundRect(nx - w/2, ny - 10, w, 20, 3); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.max(7, 11 - d)}px system-ui`; ctx.textAlign = 'center';
+        ctx.fillText(isLeaf ? 'Yaprak' : `x[f]<θ`, nx, ny + 4);
+        ctx.textAlign = 'left';
+        if (!isLeaf && ny + 36 < H - 18) {
+          const spread = w * 0.6;
+          ctx.strokeStyle = isDark ? '#3a3a38' : '#d3d1c7'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(nx, ny + 10); ctx.lineTo(nx - spread, ny + 30); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(nx, ny + 10); ctx.lineTo(nx + spread, ny + 30); ctx.stroke();
+          draw(nx - spread, ny + 38, d + 1, maxD, Math.max(28, w * 0.55));
+          draw(nx + spread, ny + 38, d + 1, maxD, Math.max(28, w * 0.55));
+        }
+      };
+      draw(W / 2, 18, 0, Math.min(p.depth, 5), 80);
+      ctx.fillStyle = isDark ? '#898781' : '#52514e';
+      ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+      ctx.fillText(`Derinlik: ${p.depth} · Kriter: ${p.criterion === 0 ? 'Gini' : 'Entropy'} · Min samples leaf: ${p.min_samples}`, 8, H - 4);
+    },
+    insight(p, m) {
+      const gap = parseFloat(m['Overfit Gap']);
+      if (p.depth > 7 && gap > 10) return { type: 'warn', msg: `Derinlik ${p.depth} → Train-Val gap ${m['Overfit Gap']} → ciddi overfit. max_depth azalt veya min_samples_leaf artır.` };
+      if (p.depth <= 2) return { type: 'warn', msg: `Derinlik ${p.depth} çok sığ → high bias. Val Acc~${m['Val Acc~']}. Derinliği artır.` };
+      return { type: 'info', msg: `${p.depth} derinlik · Val Acc~${m['Val Acc~']} · Train-Val gap: ${m['Overfit Gap']} · ${m['Kriter']} kriteri.` };
+    },
+    questions: [
+      { q: 'Gini impurity vs Entropy split seçiminde pratik fark yapar mı?', a: 'Genellikle hayır — benzer split seçer. Gini: log hesabı yok, daha hızlı. Entropy: daha dengeli split tercih edebilir. Performans farkı ihmal edilebilir.' },
+      { q: 'Decision tree overfitting nasıl önlenir?', a: 'Pre-pruning: max_depth, min_samples_split, min_samples_leaf, min_impurity_decrease. Post-pruning: cost-complexity (ccp_alpha). sklearn GridSearchCV ile tara.' },
+      { q: 'Decision tree feature importance\'ı neden yanıltıcı olabilir?', a: 'Yüksek kardinaliteli (çok değerli) veya sürekli özellikleri aşırı favor eder. Rastgele özellik de seçilebilir (noise). Permutation importance veya SHAP daha güvenilir.' },
+    ],
+    alternatives: [
+      { name: 'Decision Tree', score: 65, desc: 'Yorumlanabilir, kuralsallaştırılabilir', best: true, when: 'Yorumlanabilirlik kritik, kural üretme' },
+      { name: 'Random Forest', score: 88, desc: 'DT ensemble, daha güçlü', best: false, when: 'Performans önemli, overfit azaltmak' },
+      { name: 'XGBoost', score: 93, desc: 'Boosted trees, SOTA tabular', best: false, when: 'Maksimum performans' },
+      { name: 'Logistic Regression', score: 72, desc: 'Lineer, hızlı, probabilistik', best: false, when: 'Lineer ilişki, büyük dataset' },
+    ],
+  },
+};
+
+/* ─── QUIZ QUESTIONS ──────────────────────────────────────────────── */
+const QUIZ_QUESTIONS = [
+  { cat: 'Temel', q: 'Supervised ve unsupervised learning arasındaki temel fark nedir?', a: 'Supervised: etiketli veri, f(x)→y mapping öğrenir (regresyon, sınıflandırma). Unsupervised: etiketsiz, veri yapısını keşfeder (kümeleme, boyut azaltma).' },
+  { cat: 'Temel', q: 'Bias-Variance tradeoff matematiksel ifadesi nedir?', a: 'E[(y-ŷ)²] = Bias²(ŷ) + Var(ŷ) + σ²(irreducible). Karmaşıklık↑ → bias↓ variance↑. Optimal nokta ikisini dengeler.' },
+  { cat: 'Temel', q: 'Overfitting nasıl tespit ve önlenir?', a: 'Tespit: train<<validation error, büyük gap. Önlem: regularization (L1/L2), dropout, early stopping, daha fazla veri, model basitleştirme, cross-validation.' },
+  { cat: 'Değerlendirme', q: 'AUC-ROC\'un probabilistik yorumu nedir?', a: 'Rastgele pozitif örneğin rastgele negatiften daha yüksek score alması olasılığı. P(score_pos > score_neg). Random=0.5, Perfect=1.0.' },
+  { cat: 'Değerlendirme', q: 'Precision ve Recall trade-off\'u nasıl yönetilir?', a: 'Classification threshold değiştirerek. Düşük threshold → yüksek recall, düşük precision. İmbalanced data\'da PR-AUC daha bilgilendirici.' },
+  { cat: 'Algoritmalar', q: 'Gradient Boosting neden "gradient" adını alır?', a: 'Her iterasyon fonksiyon uzayında gradient descent yapar. Yeni ağaç önceki hataların residuallarına fit edilir. Residuals = negatif gradient of loss.' },
+  { cat: 'Algoritmalar', q: 'Random Forest neden OOB error hesaplayabilir?', a: 'Her ağaç bootstrap örnekleme ile ~%63 veriyi görür. Kalan ~%37 (OOB) o ağaç için validation olarak kullanılır. CV\'ye gerek kalmaz.' },
+  { cat: 'Deep Learning', q: 'Vanishing gradient problemi nedir ve nasıl çözülür?', a: 'Sigmoid/tanh türevleri ≤0.25 → backprop sırasında gradient üstel küçülür. Çözüm: ReLU, batch normalization, residual connections, He initialization.' },
+  { cat: 'Deep Learning', q: 'Attention mechanism nasıl çalışır?', a: 'Attention(Q,K,V) = softmax(QKᵀ/√d)·V. Her pozisyon diğer tüm pozisyonlara bakabilir. Paralel hesaplama. Self-attention: Q=K=V=aynı dizi.' },
+  { cat: 'NLP', q: 'BERT\'in MLM pretraining görevi nasıl çalışır?', a: 'Tokenların %15\'i maskelenir ([MASK]). Model maskelenen tokeni tahmin eder. Bidirectional context kullanır. NSP ek görev: ardışık cümle tahmini.' },
+  { cat: 'Pratik', q: 'İmbalanced dataset için hangi teknikleri kullanırsınız?', a: 'SMOTE (minority oversampling), undersampling, class_weight, threshold tuning, focal loss. Metrik: PR-AUC (ROC-AUC\'dan daha bilgilendirici).' },
+  { cat: 'XAI', q: 'SHAP değerleri ne anlama gelir?', a: 'Her özelliğin modelin tahmine marjinal katkısı (Shapley game theory). Additive feature attribution, tutarlı ve doğru. Hem local hem global açıklama.' },
+  { cat: 'MLOps', q: 'Feature drift ve concept drift farkı nedir?', a: 'Feature drift: P(X) değişir, input dağılımı kayar (covariate shift). Concept drift: P(Y|X) değişir, model yanlış kalmaya başlar. İkisi farklı monitoring gerektirir.' },
+  { cat: 'Matematiksel', q: 'L1 regularization neden sparse solution üretir?', a: 'L1 kısıt bölgesi köşeli (elmas). Konveks optimizasyon çözümü genellikle köşede → koordinat eksenlerinde → bazı β=0. L2 küresi köşe üretmez.' },
+  { cat: 'Pratik', q: 'K-Fold CV\'de stratification neden önemlidir?', a: 'Stratified K-Fold her fold\'da orijinal class dağılımını korur. İmbalanced data\'da fold\'ların bazılarında nadir sınıf hiç olmayabilir → yanıltıcı sonuç.' },
+];
+
+/* ─── THEORY NOTES ──────────────────────────────────────────────── */
+const THEORY = [
+  { title: 'Bias-Variance Tradeoff', content: 'Toplam hata = Bias² + Variance + Irreducible Noise\n\nBias: modelin gerçek ilişkiyi yakalayamaması (underfitting)\nVariance: eğitim verisi değişimine aşırı duyarlılık (overfitting)\n\nModel karmaşıklığı arttıkça: bias↓ variance↑\nOptimal nokta: validation eğrisinin minimumu\n\nTanı: learning curve analizi. High bias → train ve val hataları yakın ama yüksek. High variance → train düşük, val yüksek, büyük gap.' },
+  { title: 'Regularization', content: 'Ridge (L2): Loss + λΣβ² → katsayıları küçültür, sıfırlamaz\nLasso (L1): Loss + λΣ|β| → sparse, bazı β=0 (feature selection)\nElastic Net: αL1 + (1-α)L2 → gruplu seçim\nDropout: eğitimde nöron sıfırlama → ensemble etkisi\nEarly Stopping: val loss artınca dur → implicit regularization' },
+  { title: 'Model Değerlendirme Metrikleri', content: 'Precision = TP/(TP+FP)\nRecall = TP/(TP+FN)\nF1 = 2·P·R/(P+R)\nAUC-ROC: threshold bağımsız, P(pos>neg)\nPR-AUC: imbalanced data için daha bilgilendirici\n\nRegresyon:\nMSE = Σ(y-ŷ)²/n\nRMSE = √MSE\nMAE = Σ|y-ŷ|/n\nR² = 1 - SS_res/SS_tot' },
+  { title: 'Ensemble Yöntemleri', content: 'Bagging: paralel ağaçlar + bootstrap + aggregation → variance azaltır (RF)\nBoosting: sequential ağaçlar + residual öğrenme → bias azaltır (XGBoost)\nStacking: base modeller tahmin üretir → meta-model birleştirir\n\nXGBoost özelliği:\n- 2nd order Taylor expansion\n- L1/L2 regularization\n- Tree pruning (γ, λ)\n- Cache-aware, paralel' },
+  { title: 'Neural Network Temelleri', content: 'Forward: z = Wx + b, a = f(z)\nActivation: ReLU=max(0,z), Sigmoid=1/(1+e⁻ᶻ)\nLoss: MSE (regresyon), Cross-entropy (sınıflandırma)\nBackprop: chain rule ile ∂L/∂W hesaplanır\nOptimizer: SGD, Adam (momentum+adaptive lr)\n\nVanishing gradient çözüm:\n- ReLU\n- Batch normalization\n- Residual connections\n- He initialization' },
+];
+
+/* ─── STATE ─────────────────────────────────────────────────────── */
+let currentAlgo = 'regression';
+let currentTabId = 'parametreler';
+let params = {};
+let userData = null;
+let quizState = null;
+let issues = [];
+
+function initParams(key) {
+  if (!params[key]) {
+    params[key] = {};
+    ALGOS[key].params.forEach(p => { params[key][p.id] = p.val; });
+  }
+}
+
+/* ─── NAVIGATION ─────────────────────────────────────────────────── */
+function showAlgo(key) {
+  currentAlgo = key;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('nav-' + key).classList.add('active');
+  document.getElementById('tab-bar').style.display = 'flex';
+  ['panel-parametreler','panel-alternatifler','panel-sorular','panel-dataset','panel-quiz','panel-theory'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
+  switchTab('parametreler');
+  renderAll(key);
+}
+
+function showView(view) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('nav-' + view).classList.add('active');
+  document.getElementById('tab-bar').style.display = 'none';
+  ['panel-parametreler','panel-alternatifler','panel-sorular','panel-dataset','panel-quiz','panel-theory'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
+  if (view === 'dataset') {
+    document.getElementById('panel-dataset').classList.add('active');
+  } else if (view === 'quiz') {
+    document.getElementById('panel-quiz').classList.add('active');
+    startQuiz();
+  } else if (view === 'theory') {
+    document.getElementById('panel-theory').classList.add('active');
+    renderTheory();
+  }
+}
+
+function switchTab(tabName) {
+  currentTabId = tabName;
+  ['parametreler','alternatifler','sorular'].forEach(t => {
+    const tab = document.getElementById('tab-' + t);
+    const panel = document.getElementById('panel-' + t);
+    if (tab) tab.classList.toggle('active', t === tabName);
+    if (panel) panel.classList.toggle('active', t === tabName);
+  });
+}
+
+/* ─── RENDER ALGO ────────────────────────────────────────────────── */
+function renderAll(key) {
+  initParams(key);
+  renderParams(key);
+  renderAlternatives(key);
+  renderQuestions(key);
+}
+
+function renderParams(key) {
+  const algo = ALGOS[key];
+  const p = params[key];
+  const m = algo.compute(p);
+  const ins = algo.insight(p, m);
+
+  let html = `<div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+      ${algo.name}
+      ${algo.tags.map(t => `<span class="badge badge-blue" style="margin-left:4px">${t}</span>`).join('')}
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-bottom:14px;line-height:1.6">${algo.desc}</p>
+    <div class="${ins.type === 'warn' ? 'warn-box' : 'info-box'}" id="insight-box">⚡ ${ins.msg}</div>
+    <div>`;
+
+  algo.params.forEach(param => {
+    const cur = p[param.id];
+    html += `<div class="slider-row">
+      <span class="slider-label">${param.label}${param.note ? `<small>${param.note}</small>` : ''}</span>
+      <input type="range" min="${param.min}" max="${param.max}" step="${param.step}" value="${cur}"
+        oninput="updateParam('${key}','${param.id}',+this.value)"
+        id="slider-${key}-${param.id}">
+      <span class="slider-val" id="val-${key}-${param.id}">${cur}</span>
+    </div>`;
+  });
+
+  html += `</div></div>`;
+
+  // Metrics
+  const mk = Object.keys(m);
+  html += `<div class="metric-grid">`;
+  mk.forEach(k2 => {
+    html += `<div class="metric-card"><div class="metric-label">${k2}</div><div class="metric-value" id="metric-${key}-${k2.replace(/\s/g,'_')}">${m[k2]}</div></div>`;
+  });
+  html += `</div>`;
+
+  // Viz
+  html += `<div class="card"><div class="card-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Anlık Görselleştirme
+  </div><div class="viz-area" id="viz-area"></div></div>`;
+
+  document.getElementById('algo-content').innerHTML = html;
+  setTimeout(() => {
+    const el = document.getElementById('viz-area');
+    if (el) algo.renderViz(p, m, el);
+  }, 30);
+}
+
+function updateParam(key, pid, val) {
+  params[key][pid] = val;
+  const algo = ALGOS[key];
+  const p = params[key];
+  const param = algo.params.find(pp => pp.id === pid);
+  const valEl = document.getElementById('val-' + key + '-' + pid);
+  if (valEl) valEl.textContent = val;
+
+  const m = algo.compute(p);
+  const ins = algo.insight(p, m);
+
+  const insEl = document.getElementById('insight-box');
+  if (insEl) { insEl.className = ins.type === 'warn' ? 'warn-box' : 'info-box'; insEl.innerHTML = '⚡ ' + ins.msg; }
+
+  Object.keys(m).forEach(k2 => {
+    const el = document.getElementById('metric-' + key + '-' + k2.replace(/\s/g,'_'));
+    if (el) el.textContent = m[k2];
+  });
+
+  const vizEl = document.getElementById('viz-area');
+  if (vizEl) algo.renderViz(p, m, vizEl);
+}
+
+function renderAlternatives(key) {
+  const algo = ALGOS[key];
+  let html = `<div class="card"><div class="card-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    Alternatif Algoritmalar — ${algo.name}
+  </div>`;
+  algo.alternatives.forEach(alt => {
+    html += `<div class="alt-item${alt.best ? ' best' : ''}">
+      ${alt.best ? '<span class="best-tag">⭐ En iyi fit</span>' : ''}
+      <div class="alt-name">${alt.name}</div>
+      <div class="alt-desc">${alt.desc}</div>
+      <div class="alt-when">📌 Ne zaman: ${alt.when}</div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:11px;color:var(--text3);width:70px">Uyumluluk</span>
+        <div class="compare-bar"><div class="compare-fill" style="width:${alt.score}%;background:${alt.best ? 'var(--accent)' : 'var(--text3)'}"></div></div>
+        <span style="font-size:12px;font-weight:500;width:36px;text-align:right">${alt.score}%</span>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  document.getElementById('alt-content').innerHTML = html;
+}
+
+function renderQuestions(key) {
+  const algo = ALGOS[key];
+  let html = `<div class="card"><div class="card-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+    Mülakat Soruları — ${algo.name}
+  </div>`;
+  algo.questions.forEach((q, i) => {
+    html += `<div class="q-card">
+      <div class="q-text"><strong>S${i+1}:</strong> ${q.q}</div>
+      <div class="q-answer" id="qa-${key}-${i}">${q.a}</div>
+      <button class="reveal-btn" onclick="toggleAns('${key}',${i},this)">👁 Cevabı gör</button>
+    </div>`;
+  });
+  html += `</div>`;
+  document.getElementById('q-content').innerHTML = html;
+}
+
+function toggleAns(key, i, btn) {
+  const el = document.getElementById('qa-' + key + '-' + i);
+  el.classList.toggle('shown');
+  btn.textContent = el.classList.contains('shown') ? '🙈 Gizle' : '👁 Cevabı gör';
+}
+
+/* ─── DATASET ────────────────────────────────────────────────────── */
+const UPLOAD_ZONE = document.getElementById('upload-zone');
+if (UPLOAD_ZONE) {
+  UPLOAD_ZONE.addEventListener('dragover', e => { e.preventDefault(); UPLOAD_ZONE.style.background = 'var(--accent-bg)'; });
+  UPLOAD_ZONE.addEventListener('dragleave', () => { UPLOAD_ZONE.style.background = ''; });
+  UPLOAD_ZONE.addEventListener('drop', e => {
+    e.preventDefault(); UPLOAD_ZONE.style.background = '';
+    const file = e.dataTransfer.files[0];
+    if (file) processFile(file);
+  });
+}
+
+function handleFile(ev) { if (ev.target.files[0]) processFile(ev.target.files[0]); }
+function processFile(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      let data;
+      if (file.name.endsWith('.json')) {
+        data = JSON.parse(e.target.result);
+        if (!Array.isArray(data)) data = [data];
+      } else {
+        data = parseCSV(e.target.result);
+      }
+      userData = data;
+      analyzeData(data, file.name);
+    } catch (err) {
+      document.getElementById('dataset-analysis').innerHTML = `<div class="danger-box">❌ Dosya okunamadı: ${err.message}</div>`;
+    }
+  };
+  reader.readAsText(file);
+}
+
+function parseCSV(text) {
+  const lines = text.trim().split('\n').filter(l => l.trim());
+  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+  return lines.slice(1).map(line => {
+    const vals = line.split(',').map(v => v.trim().replace(/^"|"$/g, ''));
+    const obj = {};
+    headers.forEach((h, i) => { obj[h] = vals[i] || ''; });
+    return obj;
+  });
+}
+
+function loadSampleData(type) {
+  let data;
+  if (type === 'iris') {
+    const species = ['setosa', 'versicolor', 'virginica'];
+    data = Array.from({length: 60}, (_, i) => ({
+      sepal_length: +(4.5 + Math.random() * 3.5).toFixed(1),
+      sepal_width: +(2.0 + Math.random() * 2.5).toFixed(1),
+      petal_length: +(1.0 + Math.random() * 5.5).toFixed(1),
+      petal_width: +(0.1 + Math.random() * 2.4).toFixed(1),
+      species: species[Math.floor(i / 20)],
+    }));
+  } else if (type === 'housing') {
+    data = Array.from({length: 50}, () => ({
+      rooms: Math.floor(2 + Math.random() * 7),
+      age_years: Math.floor(1 + Math.random() * 50),
+      distance_km: +(0.5 + Math.random() * 20).toFixed(1),
+      price_usd: Math.floor(100000 + Math.random() * 900000),
+    }));
+    // Inject some missing and outlier
+    data[3].price_usd = '';
+    data[7].distance_km = 999;
+    data[12].rooms = '';
+  } else if (type === 'imbalanced') {
+    data = [
+      ...Array.from({length: 90}, () => ({ feature1: +(Math.random()*10).toFixed(2), feature2: +(Math.random()*10).toFixed(2), label: 0 })),
+      ...Array.from({length: 5}, () => ({ feature1: +(7+Math.random()*3).toFixed(2), feature2: +(7+Math.random()*3).toFixed(2), label: 1 })),
+    ];
+  } else { // regression
+    data = Array.from({length: 60}, (_, i) => {
+      const x = i * 0.5;
+      return { x: +x.toFixed(1), y: +(x * 2.3 + (Math.random()-0.5)*8).toFixed(2), category: ['A','B','C'][i % 3] };
+    });
+  }
+  userData = data;
+  analyzeData(data, type + '_sample.csv');
+}
+
+function analyzeData(data, filename) {
+  const n = data.length;
+  if (!n) return;
+  const headers = Object.keys(data[0]);
+  issues = [];
+  const stats = {};
+
+  headers.forEach(col => {
+    const vals = data.map(r => r[col]);
+    const missing = vals.filter(v => v === '' || v === null || v === undefined || v === 'NA' || v === 'NaN' || v === 'null').length;
+    const numVals = vals.filter(v => v !== '' && !isNaN(parseFloat(v))).map(v => parseFloat(v));
+    const isNum = numVals.length > n * 0.6;
+    const unique = new Set(vals).size;
+    stats[col] = { missing, isNum, unique, numVals };
+
+    if (missing > 0) {
+      issues.push({ col, type: 'Eksik Değer', desc: `${missing} satır (${((missing/n)*100).toFixed(0)}%)`, fix: 'Medyan ile doldur', action: 'impute', key: col });
+    }
+    if (isNum && numVals.length > 2) {
+      const sorted = numVals.slice().sort((a,b) => a-b);
+      const q1 = sorted[Math.floor(sorted.length/4)];
+      const q3 = sorted[Math.floor(sorted.length*3/4)];
+      const iqr = q3 - q1;
+      const outliers = numVals.filter(v => v < q1 - 1.5*iqr || v > q3 + 1.5*iqr).length;
+      if (outliers > 0) issues.push({ col, type: 'Aykırı Değer (IQR)', desc: `${outliers} aykırı değer`, fix: 'IQR ile kırp', action: 'clip', key: col, q1, q3, iqr });
+      const range = sorted[sorted.length-1] - sorted[0];
+      if (range > 200) issues.push({ col, type: 'Ölçek Farklılığı', desc: `Aralık: [${sorted[0].toFixed(0)}, ${sorted[sorted.length-1].toFixed(0)}]`, fix: 'StandardScaler önerilir', action: 'scale', key: col });
+    }
+    if (!isNum && unique > 30 && unique > n * 0.5) {
+      issues.push({ col, type: 'Yüksek Kardinalite', desc: `${unique} benzersiz değer`, fix: 'Hash encoding veya embedding kullan', action: 'info', key: col });
+    }
+  });
+
+  // Class imbalance
+  const labelCol = headers.find(h => ['label','target','class','y','species','category'].includes(h.toLowerCase()));
+  if (labelCol && !stats[labelCol].isNum) {
+    const counts = {};
+    data.forEach(r => { counts[r[labelCol]] = (counts[r[labelCol]]||0)+1; });
+    const cv = Object.values(counts);
+    if (cv.length > 1 && Math.max(...cv)/Math.min(...cv) > 3) {
+      const ratio = (Math.max(...cv)/Math.min(...cv)).toFixed(1);
+      issues.push({ col: labelCol, type: 'Sınıf Dengesizliği', desc: `Oran ${ratio}:1`, fix: 'SMOTE, class_weight veya threshold tuning', action: 'info', key: labelCol });
+    }
+  }
+  if (labelCol && stats[labelCol].isNum) {
+    const cv = stats[labelCol].numVals;
+    const counts = {}; cv.forEach(v => { counts[v] = (counts[v]||0)+1; });
+    const vals = Object.values(counts);
+    if (vals.length === 2 && Math.max(...vals)/Math.min(...vals) > 3) {
+      issues.push({ col: labelCol, type: 'Sınıf Dengesizliği', desc: `Oran ${(Math.max(...vals)/Math.min(...vals)).toFixed(1)}:1`, fix: 'SMOTE, class_weight veya threshold tuning', action: 'info', key: labelCol });
+    }
+  }
+
+  // Build HTML
+  let html = `<div class="card"><div class="card-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+    Veri Seti Analizi — ${filename}
+  </div>`;
+
+  html += `<div class="metric-grid">
+    <div class="metric-card"><div class="metric-label">Satır</div><div class="metric-value">${n}</div></div>
+    <div class="metric-card"><div class="metric-label">Sütun</div><div class="metric-value">${headers.length}</div></div>
+    <div class="metric-card"><div class="metric-label">Sayısal</div><div class="metric-value">${headers.filter(h=>stats[h].isNum).length}</div></div>
+    <div class="metric-card"><div class="metric-label">Sorun</div><div class="metric-value" style="color:${issues.length>0?'var(--warn)':'var(--success)'}">${issues.length}</div></div>
+  </div>`;
+
+  if (issues.length > 0) {
+    html += `<div class="warn-box">⚠️ <strong>${issues.length} sorun tespit edildi.</strong> Aşağıdan otomatik düzeltin veya elle müdahale edin.</div>`;
+    html += `<div style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:14px">`;
+    issues.forEach((iss, idx) => {
+      html += `<div class="issue-row" id="issue-row-${idx}">
+        <div>
+          <div style="font-size:13px;color:var(--text)"><strong>${iss.col}</strong> &nbsp;<span class="badge badge-amber">${iss.type}</span></div>
+          <div style="font-size:11px;color:var(--text3);margin-top:3px">${iss.desc} · Öneri: ${iss.fix}</div>
+        </div>
+        <button class="btn btn-success" onclick="applyFix(${idx})" id="fix-btn-${idx}">🔧 Düzelt</button>
+      </div>`;
+    });
+    html += `</div>`;
+    html += `<div style="display:flex;gap:8px;margin-bottom:14px">
+      <button class="btn btn-success" onclick="applyAllFixes()">✅ Tümünü Düzelt</button>
+    </div>`;
+  } else {
+    html += `<div class="success-box">✅ Veri seti temiz görünüyor! Belirgin sorun tespit edilmedi.</div>`;
+  }
+
+  // Table preview
+  html += `<div style="overflow-x:auto;margin-bottom:14px"><table class="data-table"><thead><tr>`;
+  headers.forEach(h => {
+    const s = stats[h];
+    html += `<th>${h}<br><span style="font-weight:400">${s.isNum ? '📊 sayısal' : '🔤 kategorik'}${s.missing>0?` · ⚠️${s.missing}`:''}</span></th>`;
+  });
+  html += `</tr></thead><tbody>`;
+  data.slice(0, 10).forEach(row => {
+    html += '<tr>' + headers.map(h => `<td>${row[h] === '' ? '<em style="color:var(--text3)">boş</em>' : row[h]}</td>`).join('') + '</tr>';
+  });
+  if (n > 10) html += `<tr><td colspan="${headers.length}" style="text-align:center;color:var(--text3);font-style:italic">... ${n-10} satır daha</td></tr>`;
+  html += `</tbody></table></div></div>`;
+
+  // Algorithm recommendations
+  const numCols = headers.filter(h=>stats[h].isNum).length;
+  const catCols = headers.length - numCols;
+  const hasLabel = !!labelCol;
+  html += `<div class="card"><div class="card-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"/></svg>
+    Algoritma Önerileri
+  </div>`;
+  html += `<div class="info-box">Veri: <strong>${numCols} sayısal</strong> + <strong>${catCols} kategorik</strong> sütun${hasLabel ? `, etiket sütunu: <strong>${labelCol}</strong>` : ', etiket sütunu yok'}.</div>`;
+  const recs = [];
+  if (hasLabel && n < 2000) recs.push({ name:'SVM (RBF)', reason:'Küçük-orta dataset + etiketli', score:88 });
+  if (n > 200) recs.push({ name:'Random Forest', reason:'Güçlü baseline, tüm özellik türleri', score:90 });
+  if (catCols > 2) recs.push({ name:'CatBoost', reason:'Kategorik özellikler için özel optimizasyon', score:92 });
+  if (!hasLabel) recs.push({ name:'K-Means', reason:'Etiketsiz veri → kümeleme', score:80 });
+  if (hasLabel) recs.push({ name:'Logistic Regression', reason:'Hızlı baseline, yorumlanabilir', score:72 });
+  if (numCols > 5 && n > 100) recs.push({ name:'XGBoost', reason:'Tabular SOTA, gradient boosting', score:93 });
+  recs.forEach(r => {
+    html += `<div class="alt-item"><div class="alt-name">${r.name}</div><div class="alt-desc">${r.reason}</div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="compare-bar"><div class="compare-fill" style="width:${r.score}%"></div></div>
+        <span style="font-size:12px;font-weight:500">${r.score}%</span>
+      </div></div>`;
+  });
+  html += `</div>`;
+
+  document.getElementById('dataset-analysis').innerHTML = html;
+}
+
+function applyFix(idx) {
+  if (!userData || !issues[idx]) return;
+  const iss = issues[idx];
+  const btn = document.getElementById('fix-btn-' + idx);
+  const row = document.getElementById('issue-row-' + idx);
+  if (iss.action === 'impute') {
+    const nums = userData.filter(r => r[iss.key] !== '' && !isNaN(parseFloat(r[iss.key]))).map(r => parseFloat(r[iss.key]));
+    if (nums.length > 0) {
+      const sorted = nums.slice().sort((a,b)=>a-b);
+      const median = sorted[Math.floor(sorted.length/2)];
+      let fixed = 0;
+      userData.forEach(r => { if (r[iss.key] === '' || r[iss.key] === 'NA') { r[iss.key] = median.toFixed(2); fixed++; } });
+      if (btn) btn.textContent = `✓ ${fixed} satır dolduruldu`;
+    }
+  } else if (iss.action === 'clip') {
+    const lower = iss.q1 - 1.5 * iss.iqr, upper = iss.q3 + 1.5 * iss.iqr;
+    let clipped = 0;
+    userData.forEach(r => {
+      const v = parseFloat(r[iss.key]);
+      if (!isNaN(v)) { const nv = Math.max(lower, Math.min(upper, v)); if (nv !== v) { r[iss.key] = nv.toFixed(4); clipped++; } }
+    });
+    if (btn) btn.textContent = `✓ ${clipped} değer kırpıldı`;
+  } else {
+    if (btn) btn.textContent = '✓ Bilgi alındı';
+  }
+  if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
+  if (row) row.style.opacity = '0.5';
+}
+
+function applyAllFixes() {
+  issues.forEach((_, idx) => applyFix(idx));
+}
+
+/* ─── QUIZ ──────────────────────────────────────────────────────── */
+function startQuiz() {
+  quizState = { current: 0, correct: 0, total: QUIZ_QUESTIONS.length };
+  renderQuizQ();
+}
+
+function renderQuizQ() {
+  if (quizState.current >= quizState.total) { renderQuizResult(); return; }
+  const q = QUIZ_QUESTIONS[quizState.current];
+  const pct = Math.round((quizState.current / quizState.total) * 100);
+  document.getElementById('quiz-content').innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="font-size:13px;color:var(--text3)">Soru ${quizState.current+1} / ${quizState.total}</span>
+        <span class="badge badge-blue">${q.cat}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <span style="font-size:11px;color:var(--text3);white-space:nowrap">${pct}%</span>
+      </div>
+      <div class="q-text" style="font-size:14px;margin-bottom:16px">${q.q}</div>
+      <div class="q-answer shown">${q.a}</div>
+      <div class="quiz-opt">
+        <button class="opt-yes" onclick="answerQuiz(true)">✅ Bildim</button>
+        <button class="opt-no"  onclick="answerQuiz(false)">❌ Bilmedim</button>
+      </div>
+    </div>`;
+}
+
+function answerQuiz(correct) {
+  if (correct) quizState.correct++;
+  quizState.current++;
+  renderQuizQ();
+}
+
+function renderQuizResult() {
+  const pct = Math.round((quizState.correct / quizState.total) * 100);
+  const color = pct >= 70 ? 'var(--success)' : pct >= 40 ? 'var(--warn)' : 'var(--danger)';
+  const msg = pct >= 70 ? '🎉 Harika! Mülakat için hazırsın.' : pct >= 40 ? '📚 İyi gidiyor. Zayıf noktaları tekrar et.' : '💪 Daha fazla pratik gerek. Teori notlarını oku.';
+  document.getElementById('quiz-content').innerHTML = `
+    <div class="card" style="text-align:center;padding:40px 20px">
+      <div style="font-size:64px;font-weight:500;color:${color};margin-bottom:12px;font-variant-numeric:tabular-nums">${pct}%</div>
+      <div style="font-size:20px;color:var(--text);margin-bottom:8px">${quizState.correct} / ${quizState.total} doğru</div>
+      <div style="font-size:14px;color:var(--text2);margin-bottom:28px">${msg}</div>
+      <button class="btn btn-accent" onclick="startQuiz()" style="font-size:14px;padding:10px 28px">🔄 Tekrar Başla</button>
+    </div>`;
+}
+
+/* ─── THEORY ─────────────────────────────────────────────────────── */
+function renderTheory() {
+  let html = '';
+  THEORY.forEach(t => {
+    html += `<div class="card">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        ${t.title}
+      </div>
+      <pre style="font-family:inherit;font-size:13px;color:var(--text2);line-height:1.8;white-space:pre-wrap">${t.content}</pre>
+    </div>`;
+  });
+  document.getElementById('theory-content').innerHTML = html;
+}
+
+/* ─── INIT ───────────────────────────────────────────────────────── */
+showAlgo('regression');
+</script>
+</body>
+</html>
